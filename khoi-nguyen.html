@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khôi Nguyên — Tàn Diễm Chi Vương</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-black:#09090D;
+    --ink-black-2:#0F0E14;
+    --ash-dark:#1A1720;
+    --fire-deep:#3B1060;
+    --fire-mid:#6B2FA0;
+    --fire-bright:#9B59E8;
+    --fire-glow:#C084FC;
+    --fire-red:#CC3030;
+    --fire-red-bright:#E05050;
+    --ember:#E8C060;
+    --ember-dim:#B8942A;
+    --ash-bone:#DDD8E8;
+    --ash-bone-dim:#9A94AA;
+    --ash-grey:#5A5468;
+    --panel:#131118;
+    --panel-2:#181520;
+    --line:rgba(155,89,232,0.2);
+    --line-bright:rgba(155,89,232,0.45);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink-black);
+    color:var(--ash-bone);
+    font-family:'Source Serif 4', serif;
+    font-size:17px;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:999;
+    opacity:0.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .vignette{
+    position:fixed; inset:0; pointer-events:none; z-index:998;
+    background:radial-gradient(ellipse at 50% 0%, transparent 40%, rgba(0,0,0,0.6) 100%);
+  }
+
+  h1,h2,h3,h4{font-family:'Noto Serif SC', serif; font-weight:700; letter-spacing:0.01em;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--ember);
+  }
+
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- SEAL ---------- */
+  .seal{
+    width:96px; height:96px;
+    border:2px solid var(--fire-bright);
+    border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(155,89,232,0.08) 0 2px, transparent 2px 8px);
+    box-shadow:0 0 0 1px rgba(155,89,232,0.15), 0 0 32px rgba(155,89,232,0.3), 0 0 60px rgba(204,48,48,0.15);
+  }
+  .seal::before,.seal::after{
+    content:""; position:absolute; inset:6px; border:1px solid rgba(155,89,232,0.45);
+  }
+  .seal span{
+    font-family:'Noto Serif SC', serif; font-weight:900; font-size:30px; color:var(--fire-bright);
+    writing-mode:vertical-rl;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:96px 0 88px;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(ellipse 1000px 600px at 50% -5%, rgba(59,16,96,0.5), transparent 60%),
+      radial-gradient(ellipse 400px 300px at 70% 80%, rgba(204,48,48,0.12), transparent 60%),
+      linear-gradient(180deg, var(--ink-black) 0%, var(--ink-black-2) 100%);
+  }
+
+  /* Floating embers animation */
+  .embers{
+    position:absolute; inset:0; pointer-events:none; overflow:hidden;
+  }
+  .ember-particle{
+    position:absolute; border-radius:50%;
+    background:radial-gradient(circle, var(--fire-bright), transparent);
+    animation:float-ember linear infinite;
+    opacity:0;
+  }
+  @keyframes float-ember{
+    0%{opacity:0; transform:translateY(100%) scale(0.5);}
+    10%{opacity:0.7;}
+    90%{opacity:0.4;}
+    100%{opacity:0; transform:translateY(-120vh) scale(1.2);}
+  }
+
+  .hero-rings{
+    position:absolute; left:50%; top:40%; transform:translate(-50%,-50%);
+    width:1200px; height:1200px; pointer-events:none;
+  }
+  .hero-rings svg{width:100%; height:100%; opacity:0.45;}
+
+  .hero-inner{
+    position:relative; z-index:2;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    gap:22px;
+  }
+  .hero .seal{margin-bottom:8px;}
+
+  .hero-title{
+    font-size:clamp(46px, 8vw, 84px);
+    line-height:1.02;
+    color:var(--ash-bone);
+    text-shadow:0 0 40px rgba(155,89,232,0.5), 0 0 80px rgba(155,89,232,0.2);
+  }
+  .hero-title .surname{color:var(--fire-bright);}
+
+  .hero-alias{
+    font-family:'Cormorant SC', serif;
+    font-size:clamp(20px,3vw,28px);
+    font-weight:600;
+    color:var(--ember);
+    letter-spacing:0.06em;
+  }
+  .hero-alias::before{content:"〈 "; color:var(--ash-grey);}
+  .hero-alias::after{content:" 〉"; color:var(--ash-grey);}
+
+  .hero-tags{
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:6px;
+  }
+  .tag{
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:6px 14px; border:1px solid var(--line-bright); border-radius:100px;
+    color:var(--ash-bone-dim);
+  }
+  .tag.role{color:var(--fire-glow); border-color:rgba(155,89,232,0.45); background:rgba(155,89,232,0.08);}
+  .tag.role-red{color:var(--fire-red-bright); border-color:rgba(204,48,48,0.45); background:rgba(204,48,48,0.08);}
+
+  .hero-sub{
+    max-width:620px; color:var(--ash-bone-dim); font-size:16.5px; font-style:italic;
+    font-family:'Source Serif 4', serif;
+  }
+
+  .scroll-cue{
+    margin-top:18px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.2em;
+    color:var(--ash-grey); text-transform:uppercase;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+  }
+  .scroll-cue .drip{
+    width:1px; height:34px; background:linear-gradient(180deg, var(--fire-bright), transparent);
+    animation:dripPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes dripPulse{0%,100%{opacity:0.3;} 50%{opacity:1;}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:88px 0; position:relative;}
+  .section-head{margin-bottom:48px; max-width:760px;}
+  .section-head .eyebrow{margin-bottom:10px; display:block;}
+  .section-head h2{font-size:clamp(30px,4vw,42px); color:var(--ash-bone);}
+  .section-head h2 em{color:var(--fire-bright); font-style:normal;}
+  .section-head p{color:var(--ash-bone-dim); margin-top:14px; font-size:16px;}
+
+  .divider{
+    height:1px; background:linear-gradient(90deg, transparent, var(--line-bright) 20%, var(--line-bright) 80%, transparent);
+    margin:0 auto; max-width:1180px;
+  }
+
+  /* ---------- LORE ---------- */
+  .lore-grid{display:grid; grid-template-columns:1.3fr 0.9fr; gap:56px; align-items:start;}
+  .lore-text p{margin-bottom:18px; color:var(--ash-bone); font-size:16.5px;}
+  .lore-text p:first-of-type{font-size:19px;}
+  .lore-text .drop{
+    float:left; font-family:'Noto Serif SC', serif; font-weight:900; font-size:64px;
+    line-height:0.8; color:var(--fire-bright); padding-right:10px; padding-top:6px;
+  }
+
+  .achievements{
+    background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:30px 28px;
+    position:relative;
+  }
+  .achievements::before{
+    content:""; position:absolute; top:0; left:0; width:3px; height:100%;
+    background:linear-gradient(180deg, var(--fire-bright), var(--fire-red));
+  }
+  .achievements h3{
+    font-size:14px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ember);
+    margin-bottom:22px; font-family:'JetBrains Mono', monospace; font-weight:600;
+  }
+  .achv-item{display:flex; gap:16px; padding:16px 0; border-top:1px solid var(--line);}
+  .achv-item:first-child{border-top:none; padding-top:0;}
+  .achv-mark{
+    flex-shrink:0; width:34px; height:34px; border:1px solid var(--fire-bright); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; color:var(--fire-bright);
+    font-family:'Noto Serif SC',serif; font-size:15px; font-weight:700;
+    background:radial-gradient(circle, rgba(155,89,232,0.15), transparent);
+  }
+  .achv-body h4{font-size:15.5px; color:var(--ash-bone); margin-bottom:4px; font-family:'Source Serif 4', serif; font-weight:600;}
+  .achv-body p{font-size:13.8px; color:var(--ash-bone-dim); line-height:1.55;}
+
+  /* ---------- WEAPONS ---------- */
+  .weapons-single{
+    background:linear-gradient(160deg, var(--panel) 0%, var(--panel-2) 100%);
+    border:1px solid var(--line); border-radius:6px; padding:40px; position:relative; overflow:hidden;
+  }
+  .weapons-single::after{
+    content:""; position:absolute; right:-60px; top:-60px; width:240px; height:240px; border-radius:50%;
+    background:radial-gradient(circle, rgba(155,89,232,0.2), transparent 70%);
+  }
+  .weapons-single::before{
+    content:""; position:absolute; left:-60px; bottom:-60px; width:200px; height:200px; border-radius:50%;
+    background:radial-gradient(circle, rgba(204,48,48,0.15), transparent 70%);
+  }
+  .weapon-glyph{
+    font-family:'Noto Serif SC', serif; font-size:13px; color:var(--ash-grey); letter-spacing:0.1em;
+    margin-bottom:8px;
+  }
+  .weapons-single h3{font-size:32px; color:var(--ash-bone); margin-bottom:6px;}
+  .weapons-single .weapon-sub{color:var(--ember); font-size:14px; font-style:italic; margin-bottom:24px; font-family:'Source Serif 4',serif;}
+  .weapon-stats{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px;}
+  .stat-chip{
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; padding:7px 12px;
+    background:rgba(155,89,232,0.1); border:1px solid rgba(155,89,232,0.35); border-radius:4px;
+    color:var(--fire-glow);
+  }
+  .stat-chip.red{background:rgba(204,48,48,0.1); border-color:rgba(204,48,48,0.35); color:var(--fire-red-bright);}
+
+  .weapon-modes{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:20px;}
+  .weapon-mode{
+    background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:4px; padding:24px;
+  }
+  .weapon-mode h4{
+    font-size:16px; color:var(--ash-bone); margin-bottom:14px; font-family:'Source Serif 4', serif; font-weight:600;
+    padding-bottom:10px; border-bottom:1px solid var(--line);
+    display:flex; align-items:center; gap:8px;
+  }
+  .weapon-mode h4 .mode-badge{
+    font-family:'JetBrains Mono',monospace; font-size:10px; padding:3px 8px;
+    border-radius:3px; font-weight:600; letter-spacing:0.08em;
+  }
+  .mode-badge.normal{background:rgba(155,89,232,0.15); color:var(--fire-glow); border:1px solid rgba(155,89,232,0.3);}
+  .mode-badge.divine{background:rgba(204,48,48,0.15); color:var(--fire-red-bright); border:1px solid rgba(204,48,48,0.3);}
+
+  .passive-list{display:flex; flex-direction:column; gap:12px;}
+  .passive-item{border-top:1px solid var(--line); padding-top:12px;}
+  .passive-item:first-child{border-top:none; padding-top:0;}
+  .passive-item h4{
+    font-size:14px; color:var(--ash-bone); margin-bottom:4px; font-family:'Source Serif 4', serif; font-weight:600;
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .passive-item h4::before{content:"◆"; color:var(--fire-bright); font-size:9px;}
+  .passive-item p{font-size:13.5px; color:var(--ash-bone-dim); line-height:1.6;}
+  .passive-item p b{color:var(--ember); font-weight:600;}
+
+  /* ---------- POWER NAV ---------- */
+  .power-nav{
+    display:flex; gap:0; border:1px solid var(--line); border-radius:6px; overflow:hidden; margin-bottom:56px;
+    flex-wrap:wrap;
+  }
+  .power-nav a{
+    flex:1; min-width:140px; text-align:center; padding:16px 12px; font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ash-bone-dim);
+    border-right:1px solid var(--line); text-decoration:none; transition:background .25s, color .25s;
+  }
+  .power-nav a:last-child{border-right:none;}
+  .power-nav a:hover{background:rgba(155,89,232,0.12); color:var(--fire-glow);}
+
+  /* ---------- SEAL MARKER INDICATOR ---------- */
+  .seal-tracker{
+    display:flex; gap:10px; margin-bottom:36px; align-items:center;
+  }
+  .seal-node{
+    width:40px; height:40px; border-radius:50%; border:1.5px solid rgba(155,89,232,0.4);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Noto Serif SC',serif; font-size:13px; color:var(--ash-grey);
+    background:var(--panel); position:relative; transition:all .3s;
+  }
+  .seal-node.active{
+    border-color:var(--fire-bright); color:var(--fire-bright);
+    background:radial-gradient(circle, rgba(155,89,232,0.2), transparent);
+    box-shadow:0 0 12px rgba(155,89,232,0.4);
+  }
+  .seal-node.divine{
+    border-color:var(--fire-red-bright); color:var(--fire-red-bright);
+    background:radial-gradient(circle, rgba(204,48,48,0.2), transparent);
+    box-shadow:0 0 12px rgba(204,48,48,0.4);
+  }
+  .seal-connector{
+    flex:1; height:1px; background:linear-gradient(90deg, rgba(155,89,232,0.4), rgba(155,89,232,0.1));
+    max-width:32px;
+  }
+  .seal-label{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ash-grey); letter-spacing:0.1em;
+    margin-left:12px; text-transform:uppercase;
+  }
+
+  /* ---------- SKILL BLOCKS ---------- */
+  .skill{margin-bottom:80px;}
+  .skill-header{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line-bright); padding-bottom:20px; margin-bottom:32px;
+  }
+  .skill-kicker{display:flex; align-items:center; gap:14px;}
+  .skill-rune{
+    width:52px; height:52px; border:1px solid var(--fire-bright); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    font-family:'Noto Serif SC',serif; font-size:22px; color:var(--fire-bright);
+    background:radial-gradient(circle, rgba(155,89,232,0.18), transparent 70%);
+    box-shadow:0 0 16px rgba(155,89,232,0.25);
+  }
+  .skill-kicker .eyebrow{display:block; margin-bottom:3px;}
+  .skill-header h3{font-size:clamp(22px,3vw,30px); color:var(--ash-bone);}
+  .skill-meta{display:flex; gap:10px; flex-wrap:wrap;}
+  .meta-chip{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; padding:6px 12px; border-radius:4px;
+    border:1px solid var(--line-bright); color:var(--ash-bone-dim); white-space:nowrap;
+  }
+  .meta-chip.dmg{color:var(--fire-glow); border-color:rgba(155,89,232,0.4); background:rgba(155,89,232,0.08);}
+  .meta-chip.fire{color:var(--fire-red-bright); border-color:rgba(204,48,48,0.4); background:rgba(204,48,48,0.08);}
+  .meta-chip.cd{color:var(--ember); border-color:rgba(184,148,42,0.4);}
+  .meta-chip.divine{color:#fff; border-color:rgba(155,89,232,0.6); background:linear-gradient(90deg,rgba(155,89,232,0.2),rgba(204,48,48,0.2));}
+
+  .skill-quote{
+    font-style:italic; color:var(--ash-bone-dim); font-size:15.5px; margin-bottom:32px;
+    border-left:2px solid var(--fire-mid); padding-left:18px; max-width:760px;
+  }
+
+  .phase-grid{display:flex; flex-direction:column; gap:0;}
+  .phase{
+    display:grid; grid-template-columns:230px 1fr; gap:28px; padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .phase:first-child{border-top:none;}
+  .phase-label{display:flex; flex-direction:column; gap:8px;}
+  .phase-num{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ash-grey); letter-spacing:0.1em;}
+  .phase-title{font-size:17px; color:var(--ember); font-family:'Source Serif 4',serif; font-weight:600;}
+  .phase-time{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--ash-bone-dim);}
+
+  .phase-body p{color:var(--ash-bone); font-size:15px; margin-bottom:10px;}
+  .phase-body ul{list-style:none; display:flex; flex-direction:column; gap:9px;}
+  .phase-body li{
+    font-size:14.5px; color:var(--ash-bone-dim); padding-left:18px; position:relative; line-height:1.55;
+  }
+  .phase-body li::before{content:"—"; position:absolute; left:0; color:var(--fire-bright);}
+  .phase-body li b{color:var(--ash-bone); font-weight:600;}
+  .phase-body li .num{font-family:'JetBrains Mono',monospace; color:var(--fire-glow); font-weight:600;}
+  .phase-body li .num-red{font-family:'JetBrains Mono',monospace; color:var(--fire-red-bright); font-weight:600;}
+
+  .efx-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+  .efx{
+    font-family:'JetBrains Mono',monospace; font-size:11px; padding:5px 10px; border-radius:3px;
+    border:1px solid transparent;
+  }
+  .efx.buff{background:rgba(74,140,90,0.12); color:#7FCB94; border-color:rgba(74,140,90,0.35);}
+  .efx.debuff{background:rgba(157,60,40,0.14); color:#E0825F; border-color:rgba(157,60,40,0.4);}
+  .efx.burn{background:rgba(204,48,48,0.1); color:var(--fire-red-bright); border-color:rgba(204,48,48,0.35);}
+  .efx.dmg{background:rgba(155,89,232,0.1); color:var(--fire-glow); border-color:rgba(155,89,232,0.35);}
+  .efx.divine{background:linear-gradient(90deg,rgba(155,89,232,0.15),rgba(204,48,48,0.15)); color:#fff; border-color:rgba(155,89,232,0.5);}
+  .efx.ctrl{background:rgba(184,148,42,0.12); color:var(--ember); border-color:rgba(184,148,42,0.35);}
+
+  /* ---------- STAT BARS ---------- */
+  .veinbar-block{margin-top:18px;}
+  .veinbar-row{display:flex; align-items:center; gap:14px; margin-bottom:10px;}
+  .veinbar-label{width:170px; flex-shrink:0; font-size:13px; color:var(--ash-bone-dim); font-family:'JetBrains Mono',monospace;}
+  .veinbar-track{flex:1; height:7px; background:rgba(255,255,255,0.06); border-radius:100px; overflow:hidden;}
+  .veinbar-fill{height:100%; border-radius:100px; background:linear-gradient(90deg, var(--fire-deep), var(--fire-bright));}
+  .veinbar-fill.gold{background:linear-gradient(90deg, #6a4a10, var(--ember));}
+  .veinbar-fill.ex{background:linear-gradient(90deg, var(--fire-mid), var(--fire-glow), var(--ember));}
+  .veinbar-val{width:64px; text-align:right; font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--fire-glow); flex-shrink:0;}
+  .veinbar-grade{width:40px; text-align:right; font-family:'Noto Serif SC',serif; font-size:14px; font-weight:700; color:var(--ember); flex-shrink:0;}
+
+  /* ---------- SUMMARY TABLE ---------- */
+  .summary-table{width:100%; border-collapse:collapse; margin-top:8px;}
+  .summary-table th,.summary-table td{
+    text-align:left; padding:16px 18px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:top;
+  }
+  .summary-table th{
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ember); border-bottom:1px solid var(--line-bright); font-weight:600;
+  }
+  .summary-table td{color:var(--ash-bone-dim);}
+  .summary-table td.skillname{color:var(--ash-bone); font-weight:600; font-family:'Source Serif 4',serif; font-size:15px;}
+  .summary-table td b{color:var(--fire-glow); font-weight:600;}
+  .summary-table tr:last-child td{border-bottom:none;}
+
+  /* ---------- COMBO FLOW ---------- */
+  .combo-flow{
+    display:flex; align-items:center; justify-content:center; gap:0; flex-wrap:wrap; margin-top:20px;
+    padding:36px 24px; background:var(--panel); border:1px solid var(--line); border-radius:6px;
+  }
+  .combo-node{display:flex; flex-direction:column; align-items:center; gap:10px; padding:0 18px;}
+  .combo-circle{
+    width:88px; height:88px; border-radius:50%; border:1.5px solid var(--fire-bright);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ash-bone); line-height:1.3;
+    background:radial-gradient(circle, rgba(155,89,232,0.15), transparent 75%);
+    padding:8px;
+    box-shadow:0 0 16px rgba(155,89,232,0.2);
+  }
+  .combo-circle.divine{
+    border-color:var(--fire-red-bright);
+    background:radial-gradient(circle, rgba(204,48,48,0.15), transparent 75%);
+    box-shadow:0 0 20px rgba(204,48,48,0.3), 0 0 40px rgba(155,89,232,0.2);
+  }
+  .combo-cond{font-size:11.5px; color:var(--ash-bone-dim); text-align:center; max-width:120px; font-family:'JetBrains Mono',monospace;}
+  .combo-arrow{color:var(--ember); font-size:22px; padding:0 6px; align-self:center; margin-top:-30px;}
+
+  /* ---------- TIER BADGE ---------- */
+  .tier-badge{
+    display:inline-flex; align-items:center; gap:16px; padding:20px 32px;
+    border:1px solid var(--line-bright); border-radius:6px; background:var(--panel);
+    margin-top:32px;
+  }
+  .tier-badge .tier-grade{
+    font-family:'Noto Serif SC',serif; font-size:56px; font-weight:900;
+    background:linear-gradient(180deg, var(--fire-glow), var(--fire-bright), var(--fire-red));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    line-height:1;
+  }
+  .tier-badge .tier-text{font-size:14px; color:var(--ash-bone-dim);}
+  .tier-badge .tier-name{font-size:20px; color:var(--ash-bone); font-family:'Cormorant SC',serif; font-weight:600;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:48px 0 64px; text-align:center; color:var(--ash-grey); font-size:13px;
+    font-family:'JetBrains Mono',monospace; letter-spacing:0.04em;
+  }
+  footer .seal{width:56px;height:56px; margin:0 auto 18px;}
+  footer .seal span{font-size:18px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:880px){
+    .lore-grid{grid-template-columns:1fr;}
+    .weapon-modes{grid-template-columns:1fr;}
+    .phase{grid-template-columns:1fr; gap:10px;}
+    .power-nav{display:none;}
+    .wrap{padding:0 20px;}
+    .combo-arrow{display:none;}
+  }
+
+  a:focus-visible{outline:2px solid var(--fire-bright); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<!-- Floating embers -->
+<div class="embers" aria-hidden="true">
+  <div class="ember-particle" style="left:12%;width:3px;height:3px;animation-duration:8s;animation-delay:0s;"></div>
+  <div class="ember-particle" style="left:28%;width:2px;height:2px;animation-duration:11s;animation-delay:2s;"></div>
+  <div class="ember-particle" style="left:45%;width:4px;height:4px;animation-duration:9s;animation-delay:4s;"></div>
+  <div class="ember-particle" style="left:62%;width:2px;height:2px;animation-duration:13s;animation-delay:1s;"></div>
+  <div class="ember-particle" style="left:78%;width:3px;height:3px;animation-duration:10s;animation-delay:6s;"></div>
+  <div class="ember-particle" style="left:88%;width:2px;height:2px;animation-duration:7s;animation-delay:3s;"></div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-rings" aria-hidden="true">
+    <svg viewBox="0 0 1200 1200">
+      <!-- Rotating rune ring -->
+      <circle cx="600" cy="600" r="560" fill="none" stroke="#3B1060" stroke-width="1" opacity="0.5"/>
+      <circle cx="600" cy="600" r="470" fill="none" stroke="#9B59E8" stroke-width="0.6" opacity="0.35"/>
+      <circle cx="600" cy="600" r="370" fill="none" stroke="#6B2FA0" stroke-width="0.6" opacity="0.4"/>
+      <circle cx="600" cy="600" r="265" fill="none" stroke="#CC3030" stroke-width="0.6" opacity="0.3"/>
+      <circle cx="600" cy="600" r="170" fill="none" stroke="#9B59E8" stroke-width="0.6" opacity="0.2"/>
+      <!-- Cross marks on outer ring -->
+      <line x1="600" y1="40" x2="600" y2="70" stroke="#9B59E8" stroke-width="1.5" opacity="0.5"/>
+      <line x1="600" y1="1130" x2="600" y2="1160" stroke="#9B59E8" stroke-width="1.5" opacity="0.5"/>
+      <line x1="40" y1="600" x2="70" y2="600" stroke="#9B59E8" stroke-width="1.5" opacity="0.5"/>
+      <line x1="1130" y1="600" x2="1160" y2="600" stroke="#9B59E8" stroke-width="1.5" opacity="0.5"/>
+      <!-- Diagonal marks -->
+      <line x1="200" y1="200" x2="220" y2="220" stroke="#CC3030" stroke-width="1" opacity="0.4"/>
+      <line x1="1000" y1="200" x2="980" y2="220" stroke="#CC3030" stroke-width="1" opacity="0.4"/>
+      <line x1="200" y1="1000" x2="220" y2="980" stroke="#CC3030" stroke-width="1" opacity="0.4"/>
+      <line x1="1000" y1="1000" x2="980" y2="980" stroke="#CC3030" stroke-width="1" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="seal" aria-hidden="true"><span>七印</span></div>
+    <div class="eyebrow">Phán Quyết Vô Song · Thống Soái Hội Phán Quyết</div>
+    <h1 class="hero-title">KHÔI <span class="surname">NGUYÊN</span></h1>
+    <div class="hero-alias">Tàn Diễm Chi Vương</div>
+    <div class="hero-tags">
+      <span class="tag role">CARRY</span>
+      <span class="tag role-red">GOD-SLAYER</span>
+      <span class="tag">HỎA THUỘC TÍNH</span>
+      <span class="tag">CẬN-TRUNG CHIẾN</span>
+      <span class="tag">ĐỘC HÀNH</span>
+    </div>
+    <p class="hero-sub">"Ta không cần phép tắc của thần linh. Ta chỉ cần một chiếc rìu — và ý chí không bao giờ tắt."</p>
+    <div class="scroll-cue"><span>Truy Theo Dấu Tro</span><span class="drip"></span></div>
+  </div>
+</header>
+
+<!-- ============ ALIAS SECTION ============ -->
+<section id="alias" style="padding:56px 0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">01 — 名號與外形</span>
+      <h2>Biệt Danh &amp; <em>Ngoại Hình</em></h2>
+      <p>Ba tầng danh xưng từ phàm nhân đến thần linh — và vẻ ngoài của kẻ đã bước qua ranh giới giữa hai thế giới.</p>
+    </div>
+    <div class="lore-grid">
+      <div>
+        <div style="display:flex;flex-direction:column;gap:20px;margin-bottom:36px;">
+          <div style="background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:22px 24px;position:relative;">
+            <div style="position:absolute;top:0;left:0;width:3px;height:100%;background:var(--fire-bright);border-radius:2px 0 0 2px;"></div>
+            <div class="eyebrow" style="margin-bottom:6px;font-size:10px;">Tầng 1 — Danh Xưng Giang Hồ</div>
+            <h4 style="font-size:19px;color:var(--ash-bone);margin-bottom:6px;">紫焰屠斧 · Tử Diễm Đồ Phủ</h4>
+            <p style="font-size:14px;color:var(--ash-bone-dim);">Danh xưng từ ngọn lửa tím-đỏ trên lưỡi rìu không bao giờ tắt, bất chấp mọi điều kiện thời tiết. Là cái tên người đời biết đến trước khi biết kẻ cầm rìu.</p>
+          </div>
+          <div style="background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:22px 24px;position:relative;">
+            <div style="position:absolute;top:0;left:0;width:3px;height:100%;background:var(--ember);border-radius:2px 0 0 2px;"></div>
+            <div class="eyebrow" style="margin-bottom:6px;font-size:10px;">Tầng 2 — Bí Danh Tu Sĩ</div>
+            <h4 style="font-size:19px;color:var(--ash-bone);margin-bottom:6px;">七印持者 · Kẻ Mang Thất Ấn</h4>
+            <p style="font-size:14px;color:var(--ash-bone-dim);">Mỗi trong 7 ấn ký là một cột mốc sinh tử. Giới tu sĩ gọi hắn bằng tên này khi họ nhận ra hệ thống năng lượng hoàn toàn nằm ngoài bất kỳ giáo lý nào đã biết.</p>
+          </div>
+          <div style="background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:22px 24px;position:relative;">
+            <div style="position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--fire-bright),var(--fire-red));border-radius:2px 0 0 2px;"></div>
+            <div class="eyebrow" style="margin-bottom:6px;font-size:10px;">Tầng 3 — Danh Hiệu Thần Thánh</div>
+            <h4 style="font-size:19px;color:var(--ash-bone);margin-bottom:6px;">殘焰之王 · Tàn Diễm Chi Vương</h4>
+            <p style="font-size:14px;color:var(--ash-bone-dim);">Không phải con người đặt ra. Đây là sức mạnh tự khắc vào không gian mỗi khi Khôi Nguyên bộc lộ sức mạnh thật sự — vương giả của ngọn lửa tàn không bao giờ chịu bị dập tắt.</p>
+          </div>
+        </div>
+
+        <h4 style="color:var(--ember);font-size:13px;letter-spacing:0.15em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:16px;">Đặc Điểm Thể Chất</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div style="background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;">
+            <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--ash-grey);margin-bottom:6px;letter-spacing:0.08em;">VÓC DÁNG</div>
+            <p style="font-size:13.5px;color:var(--ash-bone-dim);">Cao lớn, vai rộng, khung xương rắn rỏi. Da màu <b style="color:var(--ash-bone);">tro tàn</b> — dấu tích của kẻ sống trong biển lửa.</p>
+          </div>
+          <div style="background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;">
+            <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--ash-grey);margin-bottom:6px;letter-spacing:0.08em;">ĐÔI MẮT & TÓC</div>
+            <p style="font-size:13.5px;color:var(--ash-bone-dim);">Mắt <b style="color:var(--ash-bone);">xám tro</b> — chuyển <b style="color:var(--fire-bright);">tím-đỏ rực</b> khi kích hoạt ấn ký. Tóc đen pha sợi tro bạc.</p>
+          </div>
+          <div style="background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;">
+            <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--ash-grey);margin-bottom:6px;letter-spacing:0.08em;">THẤT ẤN</div>
+            <p style="font-size:13.5px;color:var(--ash-bone-dim);">Bảy dấu ấn dọc xương sống, phát sáng <b style="color:var(--fire-bright);">tím mờ</b> dưới da. Khi Ấn VII đủ, toàn bộ sức mạnh giải phóng.</p>
+          </div>
+          <div style="background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;">
+            <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--ash-grey);margin-bottom:6px;letter-spacing:0.08em;">TRANG PHỤC</div>
+            <p style="font-size:13.5px;color:var(--ash-bone-dim);">Áo dài xám đen rách viền. <b style="color:var(--ash-bone);">Không giáp</b> — làn da tro là lớp phòng thủ tuyệt đối.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="achievements">
+        <h3>Thành Tựu Đã Lập</h3>
+        <div class="achv-item">
+          <div class="achv-mark">壹</div>
+          <div class="achv-body">
+            <h4>Trảm Sát Thần Vực Thẳm</h4>
+            <p>Đơn thương độc mã tiến vào lõi vết nứt không gian, một rìu hạ thực thể hắc ám cổ xưa — hấp thụ năng lượng của nó để hoàn thiện phong ấn hóa Thần.</p>
+          </div>
+        </div>
+        <div class="achv-item">
+          <div class="achv-mark">貳</div>
+          <div class="achv-body">
+            <h4>Vượt Qua 99 Tầng Hỏa Kiếp</h4>
+            <p>Sống sót sau chuỗi hình phạt lửa thiêu liên tục của hỏa giới, tôi luyện thể xác bất hoại và chuyển hóa năng lượng phạt tội thành sức mạnh cực hạn.</p>
+          </div>
+        </div>
+        <div class="achv-item">
+          <div class="achv-mark">參</div>
+          <div class="achv-body">
+            <h4>Thiết Lập Khế Ước Nhân Thần</h4>
+            <p>Buộc các vị thần viễn cổ ký kết hòa ước không xâm phạm nhân giới — đặt nền móng cho kỷ nguyên tự trị của nhân loại dưới lưỡi rìu phán quyết.</p>
+          </div>
+        </div>
+        <div class="achv-item">
+          <div class="achv-mark">肆</div>
+          <div class="achv-body">
+            <h4>Phàm Nhân Khiến Thần Linh E Dè</h4>
+            <p>Sự tồn tại của hắn là nghịch lý vĩ đại nhất: một phàm nhân mang sức mạnh đủ để các thần phải ngồi xuống ký khế ước thay vì khai chiến.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ============ WEAPON ============ -->
+<section id="weapons">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">02 — 神斧系統</span>
+      <h2>Vũ Khí — <em>Rìu Khai Nguyên</em></h2>
+      <p>Genesis Cleaver — không chỉ là vũ khí, mà là thực thể sống sở hữu "Lõi Tinh Hoa" ghi nhớ và phân tích mọi kẻ địch từng đối mặt.</p>
+    </div>
+
+    <div class="weapons-single">
+      <div class="weapon-glyph">開元神斧 · GENESIS CLEAVER</div>
+      <h3>Rìu Khai Nguyên</h3>
+      <p class="weapon-sub">Rèn từ mảnh vỡ tinh hà sụp đổ — cán đen bóng, văn tự cổ khắc trên lưỡi thép, ngọn lửa tím-đỏ không bao giờ tắt. Cơ chế cốt lõi: Hấp Thụ &amp; Đồng Hóa điểm yếu kẻ địch.</p>
+      <div class="weapon-stats">
+        <span class="stat-chip">Lõi Tinh Hoa: Phân Tích Điểm Yếu</span>
+        <span class="stat-chip red">Lửa Tử Diễm — Không Bao Giờ Tắt</span>
+        <span class="stat-chip">Tích Lũy Tối Đa: 6 Lớp Phân Tích</span>
+      </div>
+
+      <div class="weapon-modes">
+        <!-- NORMAL FORM -->
+        <div class="weapon-mode">
+          <h4>Dạng Thường — Rìu Khai Nguyên <span class="mode-badge normal">THÍCH NGHI</span></h4>
+          <div class="passive-list">
+            <div class="passive-item">
+              <h4>Nhát Chém Giải Mã</h4>
+              <p>Mỗi đòn đánh tích 1 <b>Lớp Phân Tích</b> (tối đa 6). Mỗi lớp giảm <b>5% kháng</b> của địch (cộng dồn). Đạt lớp 6 → địch bị <b>"Giải Mã"</b>, mọi đòn đánh chuyển thành <b>Sát Thương Chuẩn (True Damage)</b>.</p>
+            </div>
+            <div class="passive-item">
+              <h4>Dòng Chảy Tinh Thần</h4>
+              <p>Khi sử dụng Tuyệt Kỹ, vũ khí tự <b>"tiêm" năng lượng</b> vào cơ thể Khôi Nguyên, tăng <b>+30% tốc hồi năng lượng</b> và giảm <b>-15% CD</b> các kỹ năng khác trong <b>3 hiệp</b>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DIVINE FORM -->
+        <div class="weapon-mode">
+          <h4>Dạng Thần — Thần Rìu Vạn Kiếp <span class="mode-badge divine">THAO TÚNG</span></h4>
+          <div class="passive-list">
+            <div class="passive-item">
+              <h4>Sát Thủ Tử Huyệt</h4>
+              <p>Sát thương tăng <b>+50%</b>. Mọi đòn đánh gây thêm <b>2% HP tối đa địch</b>. Địch dưới 50% HP: đòn thường <b>chặt đứt liên kết môi trường</b> — ngăn toàn bộ hồi máu &amp; tạo giáp trong <b>2 hiệp</b>.</p>
+            </div>
+            <div class="passive-item">
+              <h4>Sự Phẫn Nộ Của Bán Sinh Học</h4>
+              <p>Mỗi khi tiêu diệt hoặc hỗ trợ tiêu diệt địch, rìu tăng trưởng vĩnh viễn <b>+5% ATK</b> (tối đa <b>+50%</b>).</p>
+            </div>
+            <div class="passive-item">
+              <h4>Phân Tử Hóa</h4>
+              <p>Xác suất <b>25%</b> tự động tung thêm một đòn không tốn lượt. Đòn này <b>không thể né</b> và <b>không thể phản đòn</b>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ============ POWER SYSTEM ============ -->
+<section id="power">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">03 — 能力系統</span>
+      <h2>Hệ Thống <em>Năng Lực</em></h2>
+      <p>Từ Passive tích lũy Thất Ấn, đến Sát Chiêu cường hóa lửa, Biến Hình thần thánh, và Tuyệt Kỹ hủy diệt — một cỗ máy chiến đấu leo thang vô hạn.</p>
+    </div>
+
+    <!-- Seal Tracker -->
+    <div style="margin-bottom:48px;">
+      <div class="eyebrow" style="margin-bottom:16px;display:block;">TIẾN TRÌNH THẤT ẤN</div>
+      <div class="seal-tracker">
+        <div class="seal-node active">壹</div>
+        <div class="seal-connector"></div>
+        <div class="seal-node active">貳</div>
+        <div class="seal-connector"></div>
+        <div class="seal-node active">參</div>
+        <div class="seal-connector"></div>
+        <div class="seal-node active">肆</div>
+        <div class="seal-connector"></div>
+        <div class="seal-node active" style="border-color:var(--ember);color:var(--ember);">伍</div>
+        <div class="seal-connector"></div>
+        <div class="seal-node active" style="border-color:var(--ember);color:var(--ember);">陸</div>
+        <div class="seal-connector"></div>
+        <div class="seal-node divine">柒</div>
+        <div class="seal-label">→ Kích Hoạt Thần Hóa</div>
+      </div>
+      <p style="font-size:13px;color:var(--ash-grey);font-family:'JetBrains Mono',monospace;margin-top:10px;">Mốc Ấn IV: Hào Quang Bỏng tiếp xúc · Mốc Ấn VI: Phụ Kích 52% ATK · Mốc Ấn VII: Kích Hoạt Tàn Diễm Chi Vương</p>
+    </div>
+
+    <nav class="power-nav" aria-label="Điều hướng năng lực">
+      <a href="#passive">Passive</a>
+      <a href="#satchieu">Sát Chiêu</a>
+      <a href="#bienhinh">Biến Hình</a>
+      <a href="#tuyetky">Tuyệt Kỹ</a>
+    </nav>
+
+    <!-- ===== PASSIVE ===== -->
+    <div class="skill" id="passive">
+      <div class="skill-header">
+        <div class="skill-kicker">
+          <div class="skill-rune">壹</div>
+          <div>
+            <span class="eyebrow">PASSIVE · HỆ THỐNG ẤN KÝ</span>
+            <h3>Thất Ấn Liên Hoàn &amp; Hỏa Ấn Cộng Hưởng</h3>
+          </div>
+        </div>
+        <div class="skill-meta">
+          <span class="meta-chip">Phụ Kích: 65% ATK Hỏa</span>
+          <span class="meta-chip dmg">Tối Đa 7 Điểm Ấn</span>
+        </div>
+      </div>
+
+      <div class="phase-grid">
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-num">PASSIVE 01</span>
+            <span class="phase-title">Thất Ấn Liên Hoàn</span>
+            <span class="phase-time">Phụ Kích Tự Động</span>
+          </div>
+          <div class="phase-body">
+            <p>Cơ chế Phụ Kích kép — mỗi đòn chính trúng đều kéo theo một đòn phụ miễn phí.</p>
+            <ul>
+              <li>Mỗi đòn chính trúng đích kích hoạt <b>Phụ Kích</b> gây <span class="num">65% ATK Hỏa</span>.</li>
+              <li>Phụ Kích <b>không thể bị né</b> nếu đòn chính trúng.</li>
+              <li>Mỗi Phụ Kích: <b>12% cơ hội gây Bỏng lớp 1</b> và tích thêm <b>1 Điểm Ấn</b>.</li>
+            </ul>
+            <div class="efx-row">
+              <span class="efx dmg">+65% ATK HỎA PHỤ KÍCH</span>
+              <span class="efx burn">12% GÂY BỎNG LỚP 1</span>
+              <span class="efx ctrl">+1 ĐIỂM ẤN/ĐÒN</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-num">PASSIVE 02</span>
+            <span class="phase-title">Hỏa Ấn Cộng Hưởng</span>
+            <span class="phase-time">Tích Lũy Leo Thang</span>
+          </div>
+          <div class="phase-body">
+            <p>Mỗi Điểm Ấn tích thêm chỉ số và mở khóa các cột mốc sức mạnh.</p>
+            <ul>
+              <li>Mỗi Điểm Ấn: <span class="num">+4% ATK</span>, <span class="num">+3% Tốc đánh</span>, <span class="num">+3% kháng khống chế</span>.</li>
+              <li>Mốc <b>4 Điểm Ấn</b>: Tạo hào quang <b>Bỏng tiếp xúc</b> quanh thân.</li>
+              <li>Mốc <b>6 Điểm Ấn</b>: Phụ Kích tăng lên <span class="num">52% ATK</span> (kết hợp thêm hiệu ứng Hỏa).</li>
+              <li>Mốc <b>7 Điểm Ấn</b>: Kích hoạt <b>Tiền Thần</b> — <span class="num">+15% sát thương</span> trước khi Thần Hóa.</li>
+            </ul>
+            <div class="efx-row">
+              <span class="efx buff">+4% ATK / ĐIỂM ẤN</span>
+              <span class="efx buff">+3% TỐC ĐÁNH / ĐIỂM ẤN</span>
+              <span class="efx divine">MỐC 7: TIỀN THẦN +15% DMG</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-num">PASSIVE 03</span>
+            <span class="phase-title">Địa Ngục Hỏa Linh</span>
+            <span class="phase-time">Hệ Thống Bỏng</span>
+          </div>
+          <div class="phase-body">
+            <p>Bỏng cộng dồn 3 lớp — địch mang Bỏng trở nên dễ tổn thương hơn trước mọi nguồn sát thương.</p>
+            <ul>
+              <li>Tối đa <b>3 lớp Bỏng</b>, mỗi lớp gây <span class="num-red">3% HP tối đa địch/giây</span>.</li>
+              <li>Địch mang <b>≥1 lớp Bỏng</b>: nhận thêm <span class="num">+15% sát thương</span> (tăng lên <span class="num">+25%</span> khi đạt 3 lớp).</li>
+              <li>Mỗi lớp Bỏng: giảm <span class="num-red">-4% Tốc đánh</span> của địch.</li>
+            </ul>
+            <div class="efx-row">
+              <span class="efx burn">3% HP TỐI ĐA/GIÂY/LỚP</span>
+              <span class="efx debuff">+15% ~ +25% SÁT THƯƠNG ĐẦU VÀO</span>
+              <span class="efx debuff">-4% TỐC ĐÁNH / LỚP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-num">PASSIVE 04</span>
+            <span class="phase-title">Diệt Lửa Phán Quyết</span>
+            <span class="phase-time">Đặc Thù Sinh Tồn</span>
+          </div>
+          <div class="phase-body">
+            <p>Cơ chế sống sót và phản ứng đặc thù — sức mạnh phán quyết tạo nên sự bền bỉ tuyệt đối.</p>
+            <ul>
+              <li><b>Hồi sinh 1 lần</b> khi HP &lt; 20%, nhận ngay <span class="num">+25% ATK</span> trong 8s.</li>
+              <li><b>Phản ứng Tức Nộ</b> khi nhận sát thương Băng/Nước — phản đòn tức thì.</li>
+              <li>Khi <b>Thần Hóa</b>: tự tỏa lửa <span class="num">8% ATK/giây</span> AoE quanh thân.</li>
+              <li>Hạ gục địch đang Bỏng → gây <b>nổ diện rộng</b> và hồi <b>1 Điểm Ấn</b>.</li>
+            </ul>
+            <div class="efx-row">
+              <span class="efx buff">HỒI SINH 1 LẦN + 25% ATK/8S</span>
+              <span class="efx buff">TỰ TỎA LỬA 8% ATK/GIÂY (THẦN HÓA)</span>
+              <span class="efx ctrl">NỔ AoE KHI HẠ GỤC ĐỊA BỎNG</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SAT CHIEU ===== -->
+    <div class="skill" id="satchieu">
+      <div class="skill-header">
+        <div class="skill-kicker">
+          <div class="skill-rune">貳</div>
+          <div>
+            <span class="eyebrow">SÁT CHIÊU · DẠNG THƯỜNG</span>
+            <h3>Hắc Diễm Thiên Trụy Phủ — Combo Ba Chiêu</h3>
+          </div>
+        </div>
+        <div class="skill-meta">
+          <span class="meta-chip dmg">Tập Trung Tích Điểm Ấn</span>
+          <span class="meta-chip fire">Duy Trì Áp Lực Bỏng</span>
+        </div>
+      </div>
+      <p class="skill-quote">Trong trạng thái thường, Khôi Nguyên là một cỗ máy tích lũy — mỗi đòn rìu không chỉ gây sát thương, mà đang xây dựng dần dần điều kiện cho ngọn lửa thần sắp bùng phát.</p>
+
+      <div class="phase-grid">
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-num">CHIÊU 01</span>
+            <span class="phase-title">Liệt Diễm Trảm</span>
+            <span class="phase-time">AoE hình chữ V, dài 6m</span>
+          </div>
+          <div class="phase-body">
+            <p>Đòn mở màn diện rộng, thiết lập áp lực Bỏng và tung kẻ địch lên.</p>
+            <ul>
+              <li>Sát thương <span class="num">660% ATK</span> theo hình chữ V (dài 6m).</li>
+              <li>Áp ngay <b>2 lớp Bỏng</b> và tích <b>+2 Điểm Ấn</b>.</li>
+              <li>Hất tung nhẹ (<b>Knockup 0.5s</b>) và tạo vệt lửa gây Bỏng tiếp xúc trong <b>3s</b>.</li>
+            </ul>
+            <div class="efx-row">
+              <span class="efx dmg">660% ATK</span>
+              <span class="efx burn">+2 LỚP BỎNG</span>
+              <span class="efx ctrl">KNOCKUP 0.5S</span>
+              <span class="efx buff">+2 ĐIỂM ẤN</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-num">CHIÊU 02</span>
+            <span class="phase-title">Địa Ngục Luân Hồi Trảm</span>
+            <span class="phase-time">2 Pha: Xoay + Vụ Nổ</span>
+          </div>
+          <div class="phase-body">
+            <p>Đòn trung tâm duy trì áp lực và làm chậm kẻ địch.</p>
+            <ul>
+              <li><b>Pha 1 (Xoay rìu):</b> 3 lần × <span class="num">80% ATK</span>, mỗi lần có <b>30% gây 1 lớp Bỏng</b>.</li>
+              <li><b>Pha 2 (Vụ nổ kết thúc):</b> <span class="num">110% ATK</span>, giảm <span class="num-red">-35% Tốc di chuyển địch</span> trong 3s.</li>
+              <li>Mỗi địch trúng Pha 2 trao <b>+0.5 Điểm Ấn</b> (tối đa +2 điểm).</li>
+            </ul>
+            <div class="efx-row">
+              <span class="efx dmg">3×80% + 110% ATK</span>
+              <span class="efx burn">30% BỎNG LỚP 1 / ĐÒN</span>
+              <span class="efx debuff">-35% TỐC DI CHUYỂN (3S)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-num">CHIÊU 03</span>
+            <span class="phase-title">Tử Diễm Xuyên Thiên Phóng</span>
+            <span class="phase-time">Cơ Động 7m</span>
+          </div>
+          <div class="phase-body">
+            <p>Kỹ năng cơ động có tương tác với địch đang Bỏng — chuyển sát thương tích lũy thành vụ nổ.</p>
+            <ul>
+              <li>Lao thẳng 7m (<span class="num">290% ATK</span>) kèm đòn giáng rìu (<span class="num">70% ATK</span>).</li>
+              <li><b>Kích Nổ Bỏng:</b> Lao vào mục tiêu đang có <b>3 lớp Bỏng</b> → nổ AoE thêm <span class="num">100% ATK</span>.</li>
+            </ul>
+            <div class="efx-row">
+              <span class="efx dmg">290% + 70% ATK</span>
+              <span class="efx divine">KÍCH NỔ: +100% ATK AoE (ĐỦ 3 LỚP BỎNG)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== BIEN HINH ===== -->
+    <div class="skill" id="bienhinh">
+      <div class="skill-header">
+        <div class="skill-kicker">
+          <div class="skill-rune">參</div>
+          <div>
+            <span class="eyebrow">BIẾN HÌNH · THẦN HÓA</span>
+            <h3>Tàn Diễm Chi Vương — 3 Giai Đoạn</h3>
+          </div>
+        </div>
+        <div class="skill-meta">
+          <span class="meta-chip divine">Yêu Cầu: 7 Điểm Ấn</span>
+          <span class="meta-chip cd">Duy Trì 11s</span>
+          <span class="meta-chip">Bất Tử 1.5s Khi Biến Hình</span>
+        </div>
+      </div>
+      <p class="skill-quote">Khi 7 dấu ấn trên xương sống cùng lúc bùng sáng — Khôi Nguyên không còn là người. Đây là khoảnh khắc mà sức mạnh thần thánh nhấn chìm phàm nhân, và "Tàn Diễm Chi Vương" thức tỉnh lần đầu tiên kể từ kỷ nguyên đã bị quên lãng.</p>
+
+      <div class="phase-grid">
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-num">GIAI ĐOẠN 1</span>
+            <span class="phase-title">Phong Ấn Vỡ</span>
+            <span class="phase-time">0 — 1.5 giây</span>
+          </div>
+          <div class="phase-body">
+            <p>Khoảnh khắc bùng phát — vụ nổ lửa tím xé toạc không gian và đẩy kẻ địch ra xa.</p>
+            <ul>
+              <li>Tăng ngay <span class="num">+15% sát thương</span> từ Ấn 7.</li>
+              <li>Vụ nổ lửa tím bán kính 5m: <span class="num">150% ATK</span> + 1 lớp Bỏng.</li>
+              <li>Khôi Nguyên ở trạng thái <b>Bất Tử (Invulnerable)</b> trong toàn bộ 1.5s biến hình.</li>
+            </ul>
+            <div class="efx-row">
+              <span class="efx divine">BẤT TỬ 1.5S</span>
+              <span class="efx dmg">NỔ LỬA TÍM 150% ATK</span>
+              <span class="efx buff">+15% SÁT THƯƠNG NGAY LẬP TỨC</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-num">GIAI ĐOẠN 2</span>
+            <span class="phase-title">Thần Hóa Hoàn Toàn</span>
+            <span class="phase-time">11 giây</span>
+          </div>
+          <div class="phase-body">
+            <p>Trạng thái tuyệt đỉnh — toàn bộ chỉ số nhân 3, miễn nhiễm CC, hào quang địa ngục thiêu đốt xung quanh.</p>
+            <ul>
+              <li><b>Toàn bộ chỉ số:</b> <span class="num">×3 (300%)</span>.</li>
+              <li><b>Kháng CC:</b> Miễn nhiễm hoàn toàn <span class="num">100%</span>.</li>
+              <li><b>Hào Quang Địa Ngục</b> (bán kính 8m): <span class="num-red">-20% DEF</span> và <span class="num-red">-15% Tốc đánh</span> lên địch xung quanh.</li>
+              <li><b>Tự tỏa lửa thần</b> AoE: <span class="num">8% ATK thần/giây</span>.</li>
+              <li>Đòn đánh thường thêm <b>+110% ATK thần</b>, Phụ Kích <b>55% ATK thần</b>, 35% tỉ lệ gây <b>Bỏng Thần</b> (3% HP/giây, không thể giải).</li>
+            </ul>
+            <div class="efx-row">
+              <span class="efx divine">×3 TOÀN BỘ CHỈ SỐ</span>
+              <span class="efx divine">100% MIỄN NHIỄM CC</span>
+              <span class="efx burn">BỎNG THẦN KHÔNG THỂ GIẢI</span>
+              <span class="efx debuff">HÀO QUANG: -20% DEF ĐỊA (8M)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-num">GIAI ĐOẠN 3</span>
+            <span class="phase-title">Hậu Thần Hóa</span>
+            <span class="phase-time">5 giây sau khi kết thúc</span>
+          </div>
+          <div class="phase-body">
+            <p>Giá phải trả cho quyền năng thần thánh — nhưng sẽ nhanh chóng phục hồi thành sức bùng phát mới.</p>
+            <ul>
+              <li>Reset Điểm Ấn về 0, nhận debuff: <span class="num-red">-20% ATK</span>, <span class="num-red">-25% Tốc đánh</span>, <span class="num-red">-15% Tốc di chuyển</span>.</li>
+              <li>Kết thúc debuff: nhận <b>Nguyên Khí Bùng Phát</b> — <span class="num">+10% ATK</span>, <span class="num">+5% Tốc</span> trong 5s.</li>
+            </ul>
+            <div class="efx-row">
+              <span class="efx debuff">-20% ATK · -25% TỐC ĐÁNH · -15% DI CHUYỂN</span>
+              <span class="efx buff">NGUYÊN KHÍ BÙ: +10% ATK +5% TỐC (5S)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divine skills -->
+      <div style="margin-top:36px;padding-top:32px;border-top:1px solid var(--line);">
+        <div class="eyebrow" style="margin-bottom:20px;display:block;">THẦN CHIÊU DẠNG THẦN HÓA (11 GIÂY)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;">
+          <div style="background:var(--panel);border:1px solid rgba(155,89,232,0.3);border-radius:4px;padding:20px;">
+            <h4 style="color:var(--fire-glow);font-size:14px;margin-bottom:10px;font-family:'Source Serif 4',serif;">Pyraxes Giáng Thế Phán</h4>
+            <p style="font-size:13px;color:var(--ash-bone-dim);">AoE 10m, <b style="color:var(--fire-glow);">380% ATK thần</b>, xuyên 100% kháng lửa. Áp 3 lớp <b>Bỏng Thần</b> (8% HP/giây, 5s/lớp, không thể giải). Tạo Vùng Magma -15% DEF.</p>
+          </div>
+          <div style="background:var(--panel);border:1px solid rgba(155,89,232,0.3);border-radius:4px;padding:20px;">
+            <h4 style="color:var(--fire-glow);font-size:14px;margin-bottom:10px;font-family:'Source Serif 4',serif;">Nhất Nhãn Địa Ngục Khải</h4>
+            <p style="font-size:13px;color:var(--ash-bone-dim);">Tia lửa xuyên thấu 12m, <b style="color:var(--fire-glow);">200% ATK thần/mục tiêu</b>. Stun mục tiêu đầu (1s), Mù các mục tiêu sau (1.5s). Nếu địch có Bỏng Thần: kích nổ thêm +80% ATK AoE.</p>
+          </div>
+          <div style="background:var(--panel);border:1px solid rgba(204,48,48,0.3);border-radius:4px;padding:20px;">
+            <h4 style="color:var(--fire-red-bright);font-size:14px;margin-bottom:10px;font-family:'Source Serif 4',serif;">Pyraxes Thịnh Nộ</h4>
+            <p style="font-size:13px;color:var(--ash-bone-dim);">Bán kính 12m, <b style="color:var(--fire-red-bright);">520% ATK thần</b>. Đủ 3 lớp Bỏng Thần → <b style="color:var(--fire-red-bright);">1010% ATK thần</b>. DoT 2% HP/giây trong 4s + hồi 15% HP khi kết thúc.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TUYET KY ===== -->
+    <div class="skill" id="tuyetky">
+      <div class="skill-header">
+        <div class="skill-kicker">
+          <div class="skill-rune">肆</div>
+          <div>
+            <span class="eyebrow">TUYỆT KỸ · ULTIMATE</span>
+            <h3>Thiên Hỏa Đoán Hồn Trảm &amp; Tận Thế Tro Tàn</h3>
+          </div>
+        </div>
+        <div class="skill-meta">
+          <span class="meta-chip dmg">1800% ~ 2435% ATK Thần</span>
+          <span class="meta-chip fire">Xuyên 30~100% Kháng Lửa</span>
+          <span class="meta-chip cd">Tuyệt Kỹ Thường + Thần Hóa</span>
+        </div>
+      </div>
+
+      <div class="phase-grid">
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-num">TUYỆT KỸ 01</span>
+            <span class="phase-title">Thiên Hỏa Đoán Hồn Trảm</span>
+            <span class="phase-time">Dạng Thường · Cầu Nối Thần Hóa</span>
+          </div>
+          <div class="phase-body">
+            <p>Giáng rìu hình chữ thập — đòn mạnh nhất trong dạng thường và là chìa khóa kích hoạt Thần Hóa tức thì.</p>
+            <ul>
+              <li>Sát thương tâm: <span class="num">1800% ATK</span>, xuyên <b>30% kháng lửa</b>.</li>
+              <li>Mỗi Ấn đang có: <span class="num">+5% sát thương</span>. Dùng khi có <b>6 Ấn</b> → +30% &amp; tích thêm <b>+3 Ấn</b> → kích hoạt Thần Hóa tức thì.</li>
+              <li>Knockup 0.8s (tâm), gây ngay <b>3 lớp Bỏng</b>, tạo vùng nứt lửa (-10% DEF) trong 5s.</li>
+              <li>Hồi <b>8% HP tối đa</b> nếu trúng địch.</li>
+            </ul>
+            <div class="efx-row">
+              <span class="efx dmg">1800% ATK TÂM</span>
+              <span class="efx burn">+3 LỚP BỎNG NGAY LẬP TỨC</span>
+              <span class="efx ctrl">KNOCKUP 0.8S</span>
+              <span class="efx buff">HỒI 8% HP</span>
+              <span class="efx divine">6 ẤN + 3 ẤN → THẦN HÓA TỨC THÌ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-num">TUYỆT KỸ 02</span>
+            <span class="phase-title">Tận Thế Tro Tàn</span>
+            <span class="phase-time">Dạng Thần Hóa · Hủy Diệt Tối Thượng</span>
+          </div>
+          <div class="phase-body">
+            <p>Đòn đánh tối thượng — trận mưa thiên thạch nhấn chìm chiến trường trong tro tàn và lửa thần.</p>
+            <ul>
+              <li><b>Pha thi triển (2.5s):</b> Bất tử hoàn toàn, địch trong 12m bị giảm <b>60% tầm nhìn</b>.</li>
+              <li><b>Sát thương cơ bản:</b> <span class="num">2320% ATK Thần</span> (xuyên kháng).</li>
+              <li>Đủ <b>3 lớp Bỏng Thần</b>: sát thương tăng lên <span class="num">2410% ATK Thần</span>.</li>
+              <li>Đứng trong <b>Vùng Magma</b>: tăng thêm lên <span class="num">2435% ATK Thần</span>.</li>
+              <li><b>Thiêu Đốt Linh Hồn:</b> <span class="num-red">5% HP tối đa/giây × 4s</span> (tổng 20% HP) lên tất cả địch trúng — không thể giải, xuyên mọi kháng.</li>
+              <li>Hồi <b>15% HP tối đa</b> ngay khi chiêu kết thúc; hạ gục địch → giảm <b>3s CD</b> các Thần Chiêu.</li>
+            </ul>
+            <div class="efx-row">
+              <span class="efx divine">2435% ATK THẦN (TỐI ĐA)</span>
+              <span class="efx divine">BẤT TỬ 2.5S</span>
+              <span class="efx burn">20% HP (KHÔNG THỂ GIẢI)</span>
+              <span class="efx buff">HỒI 15% HP KHI KẾT THÚC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMBO FLOW -->
+    <div style="margin-top:72px;">
+      <div class="section-head" style="margin-bottom:24px;">
+        <span class="eyebrow">行 — LUỒNG CHIẾN ĐẤU</span>
+        <h2>Trình Tự <em>Combo</em></h2>
+        <p>Chu kỳ tích lũy Ấn tối ưu để kích hoạt Thần Hóa và tung Tuyệt Kỹ hủy diệt.</p>
+      </div>
+      <div class="combo-flow">
+        <div class="combo-node">
+          <div class="combo-circle">PASSIVE<br>Tích Ấn + Bỏng</div>
+          <div class="combo-cond">Tự động mọi đòn đánh</div>
+        </div>
+        <div class="combo-arrow">→</div>
+        <div class="combo-node">
+          <div class="combo-circle">SÁT CHIÊU<br>Hắc Diễm Phủ</div>
+          <div class="combo-cond">Combo 3 chiêu, tích Ấn nhanh</div>
+        </div>
+        <div class="combo-arrow">→</div>
+        <div class="combo-node">
+          <div class="combo-circle">TUYỆT KỸ<br>6 Ấn → Khai Hỏa</div>
+          <div class="combo-cond">Dùng khi có đủ 6 Ấn</div>
+        </div>
+        <div class="combo-arrow">→</div>
+        <div class="combo-node">
+          <div class="combo-circle divine">THẦN HÓA<br>7 Ấn Bùng Nổ</div>
+          <div class="combo-cond">Tự động kích hoạt</div>
+        </div>
+        <div class="combo-arrow">→</div>
+        <div class="combo-node">
+          <div class="combo-circle divine">TẬN THẾ<br>Tro Tàn</div>
+          <div class="combo-cond">Tuyệt Kỹ thần hủy diệt</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS TABLE -->
+    <div style="margin-top:72px;">
+      <div class="section-head" style="margin-bottom:24px;">
+        <span class="eyebrow">總覽 — CHỈ SỐ TỔNG QUAN</span>
+        <h2>Bảng <em>Stats</em> Đánh Giá</h2>
+      </div>
+      <div class="veinbar-block" style="margin-bottom:40px;">
+        <div class="veinbar-row">
+          <div class="veinbar-label">Attack Power</div>
+          <div class="veinbar-track"><div class="veinbar-fill" style="width:100%"></div></div>
+          <div class="veinbar-val">10.0</div>
+          <div class="veinbar-grade">SSS</div>
+        </div>
+        <div class="veinbar-row">
+          <div class="veinbar-label">Hax / Abilities</div>
+          <div class="veinbar-track"><div class="veinbar-fill ex" style="width:100%"></div></div>
+          <div class="veinbar-val">10+++</div>
+          <div class="veinbar-grade" style="color:var(--fire-glow);">EX</div>
+        </div>
+        <div class="veinbar-row">
+          <div class="veinbar-label">Strength</div>
+          <div class="veinbar-track"><div class="veinbar-fill" style="width:96%"></div></div>
+          <div class="veinbar-val">9.6</div>
+          <div class="veinbar-grade">SS</div>
+        </div>
+        <div class="veinbar-row">
+          <div class="veinbar-label">Stamina</div>
+          <div class="veinbar-track"><div class="veinbar-fill" style="width:95%"></div></div>
+          <div class="veinbar-val">9.5</div>
+          <div class="veinbar-grade">SS</div>
+        </div>
+        <div class="veinbar-row">
+          <div class="veinbar-label">Durability</div>
+          <div class="veinbar-track"><div class="veinbar-fill" style="width:90%"></div></div>
+          <div class="veinbar-val">9.0</div>
+          <div class="veinbar-grade">S</div>
+        </div>
+        <div class="veinbar-row">
+          <div class="veinbar-label">Intelligence</div>
+          <div class="veinbar-track"><div class="veinbar-fill gold" style="width:85%"></div></div>
+          <div class="veinbar-val">8.5</div>
+          <div class="veinbar-grade" style="color:var(--ember);">A</div>
+        </div>
+        <div class="veinbar-row">
+          <div class="veinbar-label">Speed</div>
+          <div class="veinbar-track"><div class="veinbar-fill gold" style="width:82%"></div></div>
+          <div class="veinbar-val">8.2</div>
+          <div class="veinbar-grade" style="color:var(--ember);">A</div>
+        </div>
+        <div class="veinbar-row">
+          <div class="veinbar-label">Range</div>
+          <div class="veinbar-track"><div class="veinbar-fill gold" style="width:70%"></div></div>
+          <div class="veinbar-val">7.0</div>
+          <div class="veinbar-grade" style="color:var(--ember);">B</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+        <div class="tier-badge">
+          <div class="tier-grade">9.35</div>
+          <div>
+            <div class="tier-text">Hệ số trung bình / 10</div>
+            <div class="tier-name">The Sovereign of Ashes · God-Slayer</div>
+          </div>
+        </div>
+        <div style="color:var(--ash-bone-dim);font-size:14px;">
+          <div style="color:var(--ash-bone);font-weight:600;margin-bottom:4px;">Tổng Điểm: 74.8 / 80</div>
+          <div>Nhân vật đứng đầu hệ thống sát thương — phá vỡ mọi lớp phòng thủ.</div>
+        </div>
+      </div>
+
+      <table class="summary-table" style="margin-top:36px;">
+        <thead>
+          <tr>
+            <th>Kỹ Năng</th>
+            <th>Sát Thương</th>
+            <th>Điểm Ấn</th>
+            <th>Hiệu Ứng Nổi Bật</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="skillname">Passive — Thất Ấn &amp; Hỏa Ấn</td>
+            <td>65% ATK Phụ Kích</td>
+            <td>Tích dần qua đòn đánh</td>
+            <td>Hồi sinh 1 lần, True Damage sau 6 lớp, Bỏng DoT</td>
+          </tr>
+          <tr>
+            <td class="skillname">Sát Chiêu — Hắc Diễm Phủ</td>
+            <td><b>660% + 240% + 360% ATK</b></td>
+            <td>+2 ~ +4 Ấn</td>
+            <td>Bỏng, Knockup, Kích nổ Bỏng, làm chậm địch</td>
+          </tr>
+          <tr>
+            <td class="skillname">Biến Hình — Tàn Diễm Chi Vương</td>
+            <td>×3 mọi chỉ số ATK</td>
+            <td>Reset về 0 sau khi kết thúc</td>
+            <td>Miễn CC 100%, Bỏng Thần, Hào Quang Địa Ngục</td>
+          </tr>
+          <tr>
+            <td class="skillname">Tuyệt Kỹ — Thiên Hỏa / Tận Thế</td>
+            <td><b>1800% ~ 2435% ATK Thần</b></td>
+            <td>+3 Ấn / Reset trigger Thần Hóa</td>
+            <td>Bất tử 2.5s, DoT 20% HP (không giải được)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="seal" aria-hidden="true"><span>七印</span></div>
+  <div>KHÔI NGUYÊN · TÀN DIỄM CHI VƯƠNG · 殘焰之王</div>
+</footer>
+
+</body>
+</html>
